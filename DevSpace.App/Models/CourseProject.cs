@@ -22,5 +22,11 @@ namespace DevSpace.App.Models
             Semester = semester;
             ProjectKind = ProjectType.Course;
         }
+        public override List<string> GetSearchTokens()
+        {
+            var tokens = new List<string> { Name, Description };
+            tokens.AddRange(Tags);
+            return tokens;
+        }
     }
 }

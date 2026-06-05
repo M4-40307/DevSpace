@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DevSpace.App.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -8,7 +9,7 @@ namespace DevSpace.App.Models
     /// Abstract base class for all items in the DevSpace system.
     /// Defines the shared fields common to every item type.
     /// </summary>
-    public abstract class WorkspaceItem
+    public abstract class WorkspaceItem : ISearchable, ITaggable
     {
         public Guid Id { get; set; }
         public string Name { get; set; }
@@ -26,6 +27,7 @@ namespace DevSpace.App.Models
             CreatedAt = DateTime.UtcNow;
             UpdatedAt = DateTime.UtcNow;
         }
+
 
     }
 }

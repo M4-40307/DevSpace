@@ -8,7 +8,7 @@ namespace DevSpace.App.Models
     /// Represents a work session — a logged period of time spent on a task.
     /// Linked to one or more workspace items via their IDs.
     /// </summary>
-    public class Session: WorkspaceItem
+    public class Session : WorkspaceItem
     {
         public string Content { get; set; }
         public List<Guid> RelatedItemIds { get; set; }
@@ -21,6 +21,13 @@ namespace DevSpace.App.Models
             this.Content = "";
             this.StartTime= DateTime.Now;
             this.RelatedItemIds = new List<Guid>();
+        }
+
+        public override List<string> GetSearchTokens()
+        {
+            var tokens = new List<string> { Name, Description };
+            tokens.AddRange(Tags);
+            return tokens;
         }
     }
 }

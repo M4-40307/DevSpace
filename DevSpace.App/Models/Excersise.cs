@@ -17,5 +17,11 @@ namespace DevSpace.App.Models
         {
             CourseName = courseName;
         }
+        public override List<string> GetSearchTokens()
+        {
+            var tokens = new List<string> { Name, Description };
+            tokens.AddRange(Tags);
+            return tokens;
+        }
     }
 }
