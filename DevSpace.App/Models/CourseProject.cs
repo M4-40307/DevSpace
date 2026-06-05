@@ -20,7 +20,7 @@ namespace DevSpace.App.Models
             CourseName = courseName;
             Instructor = instructor;
             Semester = semester;
-            PrjctType = ProjectType.Course;
+            ProjectKind = ProjectType.Course;
         }
     }
 }

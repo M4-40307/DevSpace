@@ -11,7 +11,7 @@ namespace DevSpace.App.Models
     {
         public string? RootPath { get; set; }
         public ProjectStatus? Status { get; set; }
-        public ProjectType? PrjctType { get; set; }
+        public ProjectType? ProjectKind { get; set; }
         public List<Guid> RelatedItemIds { get; set; }
 
         protected Project(string name, string description) : base(name, description)

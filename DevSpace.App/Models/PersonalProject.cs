@@ -16,7 +16,7 @@ namespace DevSpace.App.Models
             : base(name, description)
         {
             TechStack = techStack;
-            PrjctType = ProjectType.Personal;
+            ProjectKind = ProjectType.Personal;
         }
     }
 }
